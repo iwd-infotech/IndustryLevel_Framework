@@ -29,7 +29,7 @@ public class LoginPage {
 	
 	public void login(String username, String pass) {
 		functions.enterText(username_textBox, username);
-		functions.enterText(login_button, pass);
+		functions.enterText(password_textBox, pass);
 		functions.clickOnWebelement(login_button);
 	}
 

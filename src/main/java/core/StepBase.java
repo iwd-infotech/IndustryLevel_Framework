@@ -1,7 +1,7 @@
 package core;
 
-import org.apache.hc.core5.http.Method;
 import org.openqa.selenium.WebDriver;
+import org.testng.ITestResult;
 import org.testng.annotations.AfterMethod;
 import org.testng.annotations.BeforeMethod;
 
@@ -10,6 +10,7 @@ import com.aventstack.extentreports.ExtentTest;
 
 import reports.ExtentReport;
 import utility.ConfigReader;
+import utility.ScreenshotUtils;
 
 public class StepBase {
 
@@ -27,7 +28,17 @@ public class StepBase {
 	}
 
 	@AfterMethod
-	public void tearDown() {
+	public void tearDown(ITestResult result) {
+		if (result.getStatus() == ITestResult.FAILURE) {
+			test.fail(result.getThrowable());
+			String path = ScreenshotUtils.capture(driver, result.getName());
+			test.addScreenCaptureFromPath(path);
+			
+		}else if (result.getStatus() == ITestResult.SUCCESS) {
+			test.pass("Test case Passed Successfully");
+		}
+		
+		extent.flush();
 		driver.quit();
 	}
 
