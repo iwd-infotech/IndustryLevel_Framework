@@ -28,9 +28,11 @@ public class LoginPage {
 	}
 	
 	public void login(String username, String pass) {
+		functions.isDisplayed(login_button);
 		functions.enterText(username_textBox, username);
 		functions.enterText(password_textBox, pass);
 		functions.clickOnWebelement(login_button);
+//		functions.selectByVisibleText(login_button, "India");
 	}
 
 }

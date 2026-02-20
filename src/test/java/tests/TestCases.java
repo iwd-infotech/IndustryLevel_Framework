@@ -1,5 +1,6 @@
 package tests;
 
+import org.testng.Assert;
 import org.testng.annotations.Test;
 
 import core.StepBase;
@@ -14,6 +15,12 @@ public class TestCases extends StepBase{
 		test.info("Entering username & Password");
 		objLogin.login("student", "Password123");
 		test.info("Login action Successfull");
+		
+		String expectedMessage= "Logged In Successfully | Practice Test Automation";
+		String actualMessage = driver.getTitle();
+		
+		Assert.assertEquals(actualMessage, expectedMessage, "Login failed");
+		
 	}
 
 }
